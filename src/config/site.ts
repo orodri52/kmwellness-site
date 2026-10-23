@@ -33,7 +33,19 @@ export const business = {
   hours: 'Mo-Fr 08:00-17:00',
   hoursHuman: 'Monday–Friday: 8:00 AM–5:00 PM · Personal training hours by appointment.',
   mapsUrl: 'https://maps.app.goo.gl/y1kCe2foVB62emWr8',
-  awards: 'Best of El Paso 2024 & 2025',
+  // Dietitian awards (Daniel Chavez, RD). `awards` stays a list so schema can
+  // emit each recognition separately; the short/long strings are the approved
+  // copy for titles/meta and body text respectively.
+  awards: [
+    'Best Dietitian / Nutritionist — Best of El Paso 2024',
+    'Best Dietitian / Nutritionist — Best of El Paso 2025',
+    'Best Dietitian / Nutritionist — Best of El Paso 2026',
+    'Best Dietitian / Nutritionist — BusinessRate 2025',
+    'Best Dietitian / Nutritionist — BusinessRate 2026',
+  ],
+  awardsShort: 'Best Dietitian in El Paso 2024–2026',
+  awardsLong:
+    'Named Best Dietitian / Nutritionist by Best of El Paso in 2024, 2025, and 2026, and by BusinessRate in 2025 and 2026.',
   social: {
     facebook: 'https://www.facebook.com/kmwellnesscenter',
     instagram: 'https://www.instagram.com/kmcwellness/',
@@ -53,7 +65,13 @@ export const practitioner = {
   role: 'Co-Founder & Registered Dietitian',
   jobTitle: 'Registered & Licensed Dietitian, Certified Strength & Conditioning Specialist, Certified Sports Nutritionist',
   alumniOf: ['University of Alabama', 'University of Texas at El Paso'],
-  award: 'Best Dietitian in El Paso (2024 & 2025)',
+  award: [
+    'Best Dietitian / Nutritionist — Best of El Paso 2024',
+    'Best Dietitian / Nutritionist — Best of El Paso 2025',
+    'Best Dietitian / Nutritionist — Best of El Paso 2026',
+    'Best Dietitian / Nutritionist — BusinessRate 2025',
+    'Best Dietitian / Nutritionist — BusinessRate 2026',
+  ],
   knowsAbout: [
     'Medical Nutrition Therapy',
     'Weight Management',

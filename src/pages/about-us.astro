@@ -84,12 +84,16 @@ const wellnessServices = [
             approach to health, addressing the physical, mental, emotional, and spiritual aspects of
             well-being.
           </p>
+          <p>
+            Our dietitian, Daniel Chavez, RD, has been named Best Dietitian / Nutritionist by Best of
+            El Paso in 2024, 2025, and 2026, and by BusinessRate in 2025 and 2026.
+          </p>
         </div>
         <div class="award-badge-group">
           <Image
             class="award-badge"
             src={bestOfElPaso}
-            alt="Best of El Paso 2024 and 2025 award winner — KM Wellness Center"
+            alt="Best of El Paso Best Dietitian award winner, 2024, 2025, and 2026 — KM Wellness Center"
             widths={[150, 300]}
             sizes="150px"
             format="webp"
@@ -100,7 +104,7 @@ const wellnessServices = [
           <Image
             class="award-badge award-badge-plaque"
             src={bestOf2026}
-            alt="Benchmark BusinessRate Best of 2026 award winner — Daniel Chavez, RD, Nutritionist, El Paso"
+            alt="BusinessRate Best of 2026 Best Dietitian award winner — Daniel Chavez, RD, Nutritionist, El Paso"
             widths={[120, 240]}
             sizes="120px"
             format="webp"
@@ -176,13 +180,14 @@ const wellnessServices = [
         </div>
         <div class="founder-copy">
           <p class="eyebrow">Meet our team</p>
-          <h2>Meet Brenda Alvarez — Lead Kinesiologist</h2>
-          <p class="founder-role">Lead Kinesiologist · B.S. &amp; M.S. in Kinesiology</p>
+          <h2>Meet Brenda Alvarez — Lead Kinesiologist &amp; Strength and Conditioning Specialist</h2>
+          <p class="founder-role">Lead Kinesiologist · Strength &amp; Conditioning Specialist · B.S. &amp; M.S. in Kinesiology</p>
           <div class="founder-bio">
             <p>
               Brenda is a Kinesiologist at KM Wellness with a Bachelor's and Master's degree in
               Kinesiology. Passionate about helping people move and feel their best, she combines
-              evidence-based exercise science with a holistic approach to health and wellness.
+              evidence-based exercise science with a holistic approach to health and wellness. Her
+              specialty is strength and conditioning, athletic performance, and tactical fitness.
             </p>
             <p>
               In addition to her clinical experience, Brenda has served as a college professor at The
@@ -217,12 +222,13 @@ const wellnessServices = [
         </div>
         <div class="founder-copy">
           <p class="eyebrow">Meet our team</p>
-          <h2>Meet Aaron — Certified Personal Trainer</h2>
-          <p class="founder-role">Certified Personal Trainer (CPT), NASM · B.S. Biomedical Sciences</p>
+          <h2>Meet Aaron Vázquez — Hypertrophy Specialist</h2>
+          <p class="founder-role">Hypertrophy Specialist · Certified Personal Trainer (NASM) · B.S. Biomedical Sciences</p>
           <div class="founder-bio">
             <p>
               Hello, my name is Aaron Vázquez, and I am a Certified Personal Trainer (CPT) through the
-              National Academy of Sports Medicine, and part of the team at KM Wellness Center.
+              National Academy of Sports Medicine, and part of the team at KM Wellness Center. My
+              specialty is hypertrophy and muscle building with a science-based approach.
             </p>
             <p>
               I am a biologist who graduated from The University of Texas at El Paso, with a focus in
@@ -241,6 +247,44 @@ const wellnessServices = [
               different emotions using nothing more than a camera. Pretty crazy, right? If you've seen
               our social media, then you already know who's responsible for keeping you glued to your
               phone with our content every morning.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Eddie has no portrait — this card is a deliberate text-only variant:
+          full-width copy with a monogram instead of a photo placeholder. */}
+      <section class="founder-card founder-card--text child-card">
+        <div class="founder-copy">
+          <div class="founder-text-head">
+            <span class="founder-monogram" aria-hidden="true">ER</span>
+            <div class="founder-text-titles">
+              <p class="eyebrow">Meet our team</p>
+              <h2>Meet Eddie Rodriguez — Kinesiologist</h2>
+              <p class="founder-role">Kinesiologist · Personal Training for All Levels · B.S. in Kinesiology, UTEP</p>
+            </div>
+          </div>
+          <div class="founder-bio founder-bio--wide">
+            <p>
+              Eduardo &ldquo;Eddie&rdquo; Rodriguez is a kinesiologist at KM Wellness Center with a
+              bachelor's degree in Kinesiology from The University of Texas at El Paso (UTEP). He is
+              passionate about helping clients achieve their goals, feel their best, and enjoy the
+              process along the way.
+            </p>
+            <p>
+              During his time at UTEP, Eddie served as a personal trainer at the Center for Health and
+              Human Performance (CHHP), where he helped clients improve their fitness and overall
+              well-being. He also gained experience working with UTEP Athletics, further strengthening
+              his knowledge of human movement and physical performance.
+            </p>
+            <p>
+              These experiences shaped his passion for kinesiology and fitness. Eddie believes in
+              applying scientifically backed training methods to create effective, purposeful programs
+              that support meaningful progress.
+            </p>
+            <p>
+              His goal is to help every client understand their training, feel confident in their
+              progress, and develop a lasting love for the process of becoming their best self.
             </p>
           </div>
         </div>
@@ -372,6 +416,19 @@ const wellnessServices = [
   .founder-copy h2 { margin-bottom: 1rem; font-size: clamp(2.2rem, 4vw, 3.75rem); }
   .founder-role { color: #111; font-size: .9rem; font-weight: 900; letter-spacing: .04em; }
   .founder-bio { columns: 2; column-gap: 1.6rem; font-size: 1rem; }
+  /* Text-only team card (no portrait): one full-width column of copy. */
+  .founder-card--text { grid-template-columns: 1fr; background: linear-gradient(135deg, #fff, #f0f0f0); }
+  .founder-text-head { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(1rem, 2.5vw, 1.75rem); margin-bottom: 1.75rem; }
+  .founder-text-titles { flex: 1 1 18rem; min-width: 0; }
+  /* Slightly smaller than the portrait cards — the heading spans the full card. */
+  .founder-text-head h2 { margin-bottom: .6rem; font-size: clamp(2rem, 3.2vw, 3rem); }
+  .founder-monogram {
+    display: grid; place-items: center; flex: 0 0 auto;
+    width: 76px; height: 76px; border-radius: 50%;
+    background: #111; color: #fff;
+    font-size: 1.5rem; font-weight: 900; letter-spacing: .06em;
+  }
+  .founder-bio--wide { column-gap: 2.5rem; }
   .purpose-section { padding: clamp(2.25rem, 5vw, 4rem); background: #e9e9e9; }
   .purpose-heading { display: grid; grid-template-columns: .65fr 1.35fr; column-gap: 2rem; align-items: start; }
   .purpose-heading .eyebrow { grid-column: 1 / -1; }
@@ -395,6 +452,7 @@ const wellnessServices = [
     .founder-card--alt .founder-image { order: initial; }
     .founder-image { min-height: 380px; }
     .founder-bio { columns: 1; }
+    .founder-monogram { width: 60px; height: 60px; font-size: 1.2rem; }
     .wellness-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 560px) {

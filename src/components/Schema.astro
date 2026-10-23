@@ -22,7 +22,8 @@ const graph = {
       logo: `${site}/images/logo.png`,
       priceRange: '$$',
       medicalSpecialty: 'Dietetics',
-      award: business.awards,
+      // One entry per recognition so each award is a distinct value.
+      award: [...business.awards],
       address: {
         '@type': 'PostalAddress',
         streetAddress: business.address.street,
@@ -98,6 +99,7 @@ const graph = {
       honorificSuffix: practitioner.honorificSuffix,
       jobTitle: practitioner.jobTitle,
       description: practitioner.role,
+      award: [...practitioner.award],
       alumniOf: practitioner.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
       knowsAbout: practitioner.knowsAbout,
       worksFor: { '@id': `${site}/#organization` },
