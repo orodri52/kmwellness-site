@@ -42,10 +42,12 @@ export const business = {
     'Best Dietitian / Nutritionist — Best of El Paso 2026',
     'Best Dietitian / Nutritionist — BusinessRate 2025',
     'Best Dietitian / Nutritionist — BusinessRate 2026',
+    'Best Dietitian / Nutritionist — El Paso Inc. 2024',
+    'Best Dietitian / Nutritionist — El Paso Inc. 2025',
   ],
   awardsShort: 'Best Dietitian in El Paso 2024–2026',
   awardsLong:
-    'Named Best Dietitian / Nutritionist by Best of El Paso in 2024, 2025, and 2026, and by BusinessRate in 2025 and 2026.',
+    'Named Best Dietitian / Nutritionist by Best of El Paso in 2024, 2025, and 2026, by BusinessRate in 2025 and 2026, and by El Paso Inc. in 2024 and 2025.',
   social: {
     facebook: 'https://www.facebook.com/kmwellnesscenter',
     instagram: 'https://www.instagram.com/kmcwellness/',
@@ -71,6 +73,8 @@ export const practitioner = {
     'Best Dietitian / Nutritionist — Best of El Paso 2026',
     'Best Dietitian / Nutritionist — BusinessRate 2025',
     'Best Dietitian / Nutritionist — BusinessRate 2026',
+    'Best Dietitian / Nutritionist — El Paso Inc. 2024',
+    'Best Dietitian / Nutritionist — El Paso Inc. 2025',
   ],
   knowsAbout: [
     'Medical Nutrition Therapy',
