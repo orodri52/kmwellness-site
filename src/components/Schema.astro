@@ -103,7 +103,9 @@ const graph = {
       alumniOf: practitioner.alumniOf.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
       knowsAbout: practitioner.knowsAbout,
       worksFor: { '@id': `${site}/#organization` },
-      url: `${site}/about-us/`,
+      // Canonical profile URL for the Person entity. /daniel-chavez-rd/ is the
+      // dedicated practitioner page; /about-us/ covers the whole team.
+      url: `${site}/daniel-chavez-rd/`,
       ...(practitioner.sameAs.length ? { sameAs: practitioner.sameAs } : {}),
     },
     {

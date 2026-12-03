@@ -158,6 +158,7 @@ export const nav = [
     label: 'About',
     href: '/about-us/',
     children: [
+      { label: 'Daniel Chavez, RD', href: '/daniel-chavez-rd/' },
       { label: 'As Featured In', href: '/as-featured-in/' },
       { label: 'Insurances we Accept', href: '/insurances-we-accept/' },
     ],

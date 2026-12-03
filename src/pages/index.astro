@@ -72,6 +72,38 @@ const services = [
   },
 ];
 
+// Contextual in-body links to the highest-intent commercial pages. These sit
+// deep in the nav mega-menu (sitewide, templated anchors are heavily
+// discounted), so the homepage — which earns the bulk of our impressions —
+// passes them a descriptive, in-content link instead.
+const programLinks = [
+  {
+    label: 'Weight management in El Paso',
+    href: '/services/weight-management/',
+    text: 'Medically guided, sustainable weight management built around your lifestyle.',
+  },
+  {
+    label: 'GLP-1 weight loss counseling',
+    href: '/services/glp-1-weight-loss-el-paso/',
+    text: 'Nutrition support alongside medically supervised GLP-1 treatment.',
+  },
+  {
+    label: 'Nutritionist & registered dietitian',
+    href: '/services/nutritionist-el-paso/',
+    text: 'One-on-one counseling with a registered dietitian in El Paso.',
+  },
+  {
+    label: 'Personal training in El Paso',
+    href: '/personal-training/',
+    text: 'Three certified trainers — strength and conditioning, muscle building, and beginners.',
+  },
+  {
+    label: 'Insurance plans we accept',
+    href: '/insurances-we-accept/',
+    text: 'We accept most commercial, Marketplace, and Medicare insurance plans.',
+  },
+];
+
 const processSteps = [
   {
     number: '01',
@@ -300,6 +332,21 @@ const supportItems = [
       </div>
     </section>
 
+    <section class="content-section programs-section" aria-labelledby="programs-title">
+      <div class="section-heading">
+        <p class="eyebrow">Popular programs</p>
+        <h2 id="programs-title">Find the care you&rsquo;re looking for.</h2>
+      </div>
+      <ul class="program-links">
+        {programLinks.map((program) => (
+          <li>
+            <a href={program.href}>{program.label}</a>
+            <span>{program.text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <ShopPromo />
 
     <section class="proof-section" aria-labelledby="proof-title">
@@ -338,3 +385,37 @@ const supportItems = [
     <LeadForm source="homepage" />
   </div>
 </BaseLayout>
+
+<style>
+  .program-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 760px) {
+    .program-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 2rem;
+    }
+  }
+
+  .program-links li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .program-links a {
+    font-weight: 600;
+  }
+
+  .program-links span {
+    font-size: 0.95rem;
+    opacity: 0.8;
+  }
+</style>

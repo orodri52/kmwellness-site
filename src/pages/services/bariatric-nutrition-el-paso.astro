@@ -8,33 +8,45 @@ import RelatedServices from '../../components/RelatedServices.astro';
 import consultPhoto from '../../assets/images/nutrition-counseling-consult.jpg';
 
 const seo = {
-  title: 'Bariatric Nutrition in El Paso, TX | KM Wellness Center',
+  title: 'Bariatric Dietitian in El Paso | Pre- & Post-Op Nutrition',
   description:
-    'Pre- and post-bariatric surgery nutrition care in El Paso from Daniel Chavez, RD, LD, CSCS, working alongside bariatric surgeon Dr. Jorge Acosta.',
+    'Bariatric dietitian in El Paso: post-sleeve and post-bypass diet progression, protein targets, and vitamin support from Daniel Chavez, RD, LD, CSCS.',
 };
 
 const faqs = [
   {
-    question: 'Do you work with patients before and after bariatric surgery?',
+    question: 'Does KM Wellness Center perform bariatric surgery?',
     answer:
-      'Yes. Daniel Chavez, RD, LD, CSCS, works closely with bariatric surgeon Dr. Jorge Acosta to provide nutrition care before and after procedures including sleeve gastrectomy and gastric bypass.',
+      'No. KM Wellness Center is a nutrition clinic — we provide the dietitian side of bariatric care, not the procedure itself. Surgery is performed by your bariatric surgeon; Daniel Chavez, RD, LD, CSCS, works closely with bariatric surgeon Dr. Jorge Acosta to manage nutrition before and after your operation.',
   },
   {
-    question: 'What does bariatric nutrition care include?',
+    question: 'What does the diet look like after a gastric sleeve or bypass?',
     answer:
-      'Long-term bariatric nutrition management, vitamin and mineral supplementation guidance, and support for weight-loss plateaus.',
+      'Your diet advances in stages — clear liquids, full liquids, pureed foods, soft foods, and then regular textures — on a timeline set with your surgical team. We help you hit your protein and hydration targets at each stage and troubleshoot the problems that come up along the way, such as food intolerances, nausea, and early fullness.',
+  },
+  {
+    question: 'Do I still need a dietitian after bariatric surgery?',
+    answer:
+      'Yes. Lifelong nutrition follow-up is standard after bariatric surgery. Reduced stomach capacity and changed absorption make protein shortfalls and vitamin and mineral deficiencies common, and weight regain is most often addressed through nutrition and behavior rather than a second procedure.',
+  },
+  {
+    question: 'What vitamins do I need after bariatric surgery?',
+    answer:
+      'Supplementation is individualized and guided by your lab work, but bariatric patients are routinely monitored for vitamin B12, iron, vitamin D, calcium, folate, and thiamine. We review your labs and supplementation plan at each visit.',
   },
 ];
 ---
 <BaseLayout {...seo}>
   <FaqSchema slot="head" items={faqs} />
   <Breadcrumbs crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: 'Bariatric Nutrition', href: '/services/bariatric-nutrition-el-paso/' }]} />
-  <h1>Bariatric Nutrition in El Paso, TX</h1>
+  <h1>Bariatric Dietitian in El Paso: Pre- &amp; Post-Op Nutrition</h1>
 
   <p>
-    Daniel Chavez, RD, LD, CSCS, works closely with bariatric surgeon <strong>Dr. Jorge Acosta</strong> to
-    provide comprehensive nutrition care before and after bariatric surgery, including sleeve gastrectomy
-    and gastric bypass.
+    KM Wellness Center provides the <strong>nutrition side</strong> of bariatric care &mdash; we are a
+    dietitian-led clinic, not a surgical practice. Daniel Chavez, RD, LD, CSCS, works closely with
+    bariatric surgeon <strong>Dr. Jorge Acosta</strong> to manage nutrition before and after procedures
+    including sleeve gastrectomy and gastric bypass, so your surgeon handles the operation and we handle
+    everything you eat around it.
   </p>
 
   <Image
@@ -57,6 +69,41 @@ const faqs = [
       <li>Vitamin and mineral supplementation guidance</li>
       <li>Weight-loss plateau management</li>
     </ul>
+  </section>
+
+  <section>
+    <h2>Post-Sleeve and Post-Bypass Diet Progression</h2>
+    <p>
+      After surgery your diet advances through stages &mdash; clear liquids, full liquids, pureed foods,
+      soft foods, and then regular textures &mdash; on a timeline set with your surgical team. Each stage
+      has its own protein and hydration targets, and most of the difficulty is practical: what to actually
+      eat, how to space meals and fluids, and how to keep protein up when portions are small.
+    </p>
+    <p>
+      We work through that stage by stage with you, and troubleshoot the issues that come up along the
+      way, including nausea, early fullness, new food intolerances, and dumping syndrome.
+    </p>
+  </section>
+
+  <section>
+    <h2>Vitamin and Mineral Support After Bariatric Surgery</h2>
+    <p>
+      Reduced stomach capacity and changed absorption make nutrient shortfalls common after bariatric
+      surgery, which is why lifelong nutrition follow-up is standard. We review your lab work and
+      supplementation plan at each visit, with routine attention to vitamin B12, iron, vitamin D,
+      calcium, folate, and thiamine.
+    </p>
+  </section>
+
+  <section>
+    <h2>Weight Regain After Bariatric Surgery</h2>
+    <p>
+      Regain is common and it is usually addressed through nutrition and behavior rather than a second
+      procedure. If your weight has crept back up, we look at protein intake, meal structure, portion
+      drift, and the habits that shifted after your first year, and rebuild the plan from there. For
+      non-surgical weight loss, see our <a href="/services/weight-management/">weight management
+      program</a> and <a href="/services/glp-1-weight-loss-el-paso/">GLP-1 weight loss counseling</a>.
+    </p>
   </section>
 
   <section>
