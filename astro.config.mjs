@@ -27,6 +27,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/thank-you') &&
         !page.includes('/application-received') &&
+        !page.includes('/book') &&
         !page.endsWith('/video-sitemap.xml'),
     }),
   ],

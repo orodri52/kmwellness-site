@@ -1,0 +1,108 @@
+---
+// Dedicated booking destination for the Google Business Profile appointment
+// link (and any other off-site CTA). Deliberately noindex: it would otherwise
+// compete with /contact-us/ for the same queries, and its job is conversion,
+// not ranking. GTM still loads here — see BaseLayout.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { business } from '../config/site';
+
+const seo = {
+  title: 'Book an Appointment | KM Wellness Center | El Paso, TX',
+  description:
+    'Book an appointment with KM Wellness Center in El Paso. Call (915) 444-5110 or request a consultation online. Most insurance accepted.',
+  noindex: true,
+};
+
+const a = business.address;
+---
+<BaseLayout {...seo}>
+  <section class="book-hero">
+    <h1>Book Your Appointment</h1>
+    <p class="book-lede">
+      Most people reach us fastest by phone — we can check your insurance and find a time while you're
+      on the call.
+    </p>
+
+    <a class="button button-dark book-call" href={`tel:${business.phoneRaw}`}>
+      Call {business.phone}
+    </a>
+
+    <p class="book-hours">{business.hoursHuman}</p>
+  </section>
+
+  <section class="book-info">
+    <div class="book-info-card">
+      <h2>Where to find us</h2>
+      <address>
+        {a.street}<br />
+        {a.locality}, {a.region} {a.postalCode}<br />
+        <span class="book-plaza">{a.plaza}</span><br />
+        <a href={business.mapsUrl} rel="noopener" target="_blank">Get directions</a>
+      </address>
+    </div>
+
+    <div class="book-info-card">
+      <h2>Before your first visit</h2>
+      <ul>
+        <li>Bring your insurance card and a photo ID.</li>
+        <li>We'll verify your benefits before the visit — many plans cover nutrition counseling with little or no out-of-pocket cost. See <a href="/insurances-we-accept/">insurances we accept</a>.</li>
+        <li>Self-pay is $150 for an initial assessment and $130 for follow-ups.</li>
+        <li>In-person and telehealth appointments are both available.</li>
+      </ul>
+    </div>
+  </section>
+
+  <LeadForm
+    source="book-page"
+    heading="Or request a time online"
+    subheading="Send us your details and our El Paso team will call you back to confirm your appointment."
+  />
+</BaseLayout>
+
+<style>
+  .book-hero {
+    text-align: center;
+    margin: 2rem 0 2.5rem;
+  }
+  .book-lede {
+    max-width: 34rem;
+    margin: 0.75rem auto 1.75rem;
+    font-size: 1.05rem;
+  }
+  .book-call {
+    min-height: 56px;
+    padding: 1rem 2.25rem;
+    font-size: var(--text-sm);
+  }
+  .book-hours {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    opacity: 0.8;
+  }
+  .book-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 0 0 1rem;
+  }
+  .book-info-card {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    border-radius: 12px;
+  }
+  .book-info-card h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.75rem;
+  }
+  .book-info-card ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .book-info-card li + li {
+    margin-top: 0.5rem;
+  }
+  .book-plaza {
+    opacity: 0.75;
+  }
+</style>

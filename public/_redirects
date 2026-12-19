@@ -5,6 +5,12 @@
 /services/nutrition-counseling/   /services/nutritionist-el-paso/   301
 /services/metabolism/             /services/nutritionist-el-paso/   301
 
+# --- SEO consolidation: weight-loss cluster -> single weight management hub ---
+# The prescription page split intent with /weight-management/ and sat at
+# position 60.9 on 14 impressions; its content now lives in the hub.
+/services/weight-loss-prescription-disease-management/   /services/weight-management/   301
+/services/weight-loss-prescription-disease-management    /services/weight-management/   301
+
 # --- Legacy / malformed URLs found on the current site ---
 /about/        /about-us/      301
 /contact/      /contact-us/    301

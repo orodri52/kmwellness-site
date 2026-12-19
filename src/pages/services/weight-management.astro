@@ -3,24 +3,79 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from "../../components/LeadForm.astro";
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSchema from '../../components/FaqSchema.astro';
 import RelatedServices from '../../components/RelatedServices.astro';
+import { business } from '../../config/site';
 import groupTrainingPhoto from '../../assets/images/weight-management-group-training.jpg';
+import prescriptionPhoto from '../../assets/images/weight-loss-prescription-consult.jpg';
 
 const seo = {
-  title: 'Weight Management Clinic in El Paso, TX | KM Wellness Center',
+  title: 'Medical Weight Loss Clinic in El Paso, TX | KM Wellness',
   description:
-    'A weight management clinic in El Paso combining nutrition counseling, fitness coaching, and medical care coordinated with Kingsway Medical Center — built around your goals, not a single prescription.',
+    'Dietitian-led medical weight loss in El Paso. Nutrition counseling, metabolic testing, and exercise programming, with medication coordinated through Kingsway Medical Center when appropriate. Insurance accepted.',
 };
+
+const faqs = [
+  {
+    question: 'Do I have to take weight loss medication to join the program?',
+    answer:
+      'No. Medication is one option, not a requirement. Many patients work with Daniel Chavez, RD, LD, CSCS, on nutrition, metabolic testing, and exercise programming without any prescription at all. If medication is appropriate for you and you want to explore it, that evaluation happens with the medical providers at Kingsway Medical Center — but the nutrition program stands on its own.',
+  },
+  {
+    question: 'Who provides the medical side of this program?',
+    answer:
+      'Medical weight management is provided in collaboration with Kingsway Medical Center, whose team includes Board-Certified Family Nurse Practitioners and a Medical Doctor. Daniel Chavez, RD, LD, CSCS, provides the nutrition counseling and lifestyle coaching alongside your medical care.',
+  },
+  {
+    question: 'Is nutrition counseling covered by insurance?',
+    answer:
+      'Many plans cover nutrition counseling with a Registered Dietitian, often with little or no out-of-pocket cost. Coverage varies by plan and diagnosis — see our insurances accepted page for the list of plans we work with, and we can verify your benefits before your first visit.',
+  },
+  {
+    question: 'What does the program cost if it is not covered by insurance?',
+    answer:
+      'Self-pay nutrition counseling is $150 for an initial assessment and $130 for follow-up visits. If medication becomes part of your plan, medication costs are separate and are discussed during your medical consultation with Kingsway Medical Center.',
+  },
+  {
+    question: 'How often are follow-up visits?',
+    answer:
+      'Follow-up is individualized based on your condition and goals. Most patients are seen every 2-4 weeks initially, with visits becoming less frequent as healthy habits become established. Appointments are available in person or via telehealth.',
+  },
+  {
+    question: 'What happens at a follow-up visit?',
+    answer:
+      'Depending on your plan, follow-ups may include progress review, nutrition counseling, goal adjustments, lab review, body composition review, metabolism retesting, exercise programming, behavioral and lifestyle counseling, meal planning refinement, and medication nutrition support when applicable.',
+  },
+  {
+    question: 'How long do people typically stay in the program?',
+    answer:
+      'This varies by starting point and goals. Most patients participate for 3 to 12 months, and many continue with periodic maintenance visits afterward to support long-term results. We don’t promise a specific timeline or outcome — your plan is built around your own progress.',
+  },
+  {
+    question: 'Do you perform weight loss surgery?',
+    answer:
+      'No. KM Wellness Center provides the nutrition side of weight care, not surgical procedures. If you are preparing for or recovering from bariatric surgery, see our bariatric nutrition page — we provide the dietary care that surrounds the procedure.',
+  },
+];
 ---
 <BaseLayout {...seo}>
+  <FaqSchema slot="head" items={faqs} />
   <Breadcrumbs crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: 'Weight Management', href: '/services/weight-management/' }]} />
-  <h1>Weight Management Clinic in El Paso</h1>
+  <h1>Medical Weight Loss Clinic in El Paso, TX</h1>
 
   <p>
     Struggling with weight can affect more than your appearance &mdash; it can impact your energy,
-    confidence, and overall health. At KM Wellness Center, weight management isn't handled by a single
-    provider working alone. It's a coordinated program across nutrition, fitness, and medical care, built
-    around your specific goals.
+    confidence, and overall health. At KM Wellness Center, weight loss isn't handled by a single provider
+    working alone, and it isn't handed to you as a prescription and a follow-up date. It's a coordinated
+    program across nutrition, fitness, and medical care, led by a Registered &amp; Licensed Dietitian and
+    built around your specific goals.
+  </p>
+
+  <p>
+    That means the plan looks different depending on who you are. Some patients never take a weight loss
+    medication at all. Some come to us already on one and need the nutrition support that should have come
+    with it. Others are managing diabetes, high cholesterol, or fatty liver disease, and weight is one part
+    of a larger clinical picture. All three are the same program, scaled to the person.
   </p>
 
   <Image
@@ -36,21 +91,135 @@ const seo = {
   />
 
   <section>
+    <h2>Three Ways People Work With Us</h2>
+
+    <h3>Nutrition-led weight loss</h3>
+    <p>
+      The core of the program, and where most patients start. You work directly with Daniel Chavez, RD, LD,
+      CSCS, on nutrition counseling, body composition analysis, and Resting Metabolic Rate (RMR) testing &mdash;
+      objective measurements that tell us what your body is actually doing, rather than guessing from the
+      scale. No medication is involved unless you want to explore it. If you're looking for one-on-one
+      counseling specifically, see our <a href="/services/nutritionist-el-paso/">nutritionist and registered
+      dietitian</a> page.
+    </p>
+
+    <h3>Medication-supported weight loss</h3>
+    <p>
+      When medication is clinically appropriate and you choose to pursue it, prescribing and medical
+      monitoring are handled by the Board-Certified Family Nurse Practitioners and Medical Doctor at
+      <a href="https://kingswaymedical.com/" target="_blank" rel="noopener noreferrer">Kingsway Medical Center</a>,
+      while the nutrition program continues alongside it. That pairing matters: medication suppresses
+      appetite, which makes it easy to under-eat protein and lose muscle along with fat. The nutrition and
+      exercise side is what protects against that. For GLP-1 medications specifically &mdash; compounded
+      semaglutide and compounded tirzepatide &mdash; see our
+      <a href="/services/glp-1-weight-loss-el-paso/">GLP-1 weight loss counseling</a> page.
+    </p>
+
+    <h3>Condition-driven weight management</h3>
+    <p>
+      When weight is tied to a diagnosed condition, the nutrition plan is built around the condition first.
+      This is medical nutrition therapy, and it's frequently covered by insurance. See the conditions list
+      below for what we manage.
+    </p>
+  </section>
+
+  <section>
     <h2>Your Weight Management Team</h2>
     <ul>
       <li><strong>Nutrition:</strong> Daniel Chavez, RD, LD, CSCS, provides nutrition counseling, body composition analysis, and metabolic testing.</li>
       <li><strong>Fitness:</strong> Brenda Alvarez, MS, Lead Kinesiologist and Strength &amp; Conditioning Specialist; Aaron Vázquez, CPT, Hypertrophy Specialist; and Eddie Rodriguez, BS, Kinesiologist, build and supervise your exercise programming &mdash; see our <a href="/personal-training/">personal training</a> page for details.</li>
-      <li><strong>Medical care:</strong> When medication or a medical evaluation is appropriate, care is coordinated with <a href="https://kingswaymedical.com/" target="_blank" rel="noopener noreferrer">Kingsway Medical Center</a>'s Board-Certified Family Nurse Practitioners and Medical Doctor. See our <a href="/services/weight-loss-prescription-disease-management/">weight loss prescription &amp; disease management</a> and <a href="/services/glp-1-weight-loss-el-paso/">GLP-1 weight loss counseling</a> pages for medication-specific details.</li>
+      <li><strong>Medical care:</strong> When medication or a medical evaluation is appropriate, care is coordinated with <a href="https://kingswaymedical.com/" target="_blank" rel="noopener noreferrer">Kingsway Medical Center</a>'s Board-Certified Family Nurse Practitioners and Medical Doctor.</li>
     </ul>
   </section>
 
   <section>
-    <h2>What's Included</h2>
+    <h2>What's Included in Your Program</h2>
     <p>
-      Depending on your plan, your program may include nutrition counseling, body composition analysis,
-      Resting Metabolic Rate (RMR) testing, lab review, exercise programming, and behavioral/lifestyle
-      counseling. Follow-up visits are typically every 2&ndash;4 weeks at the start, becoming less frequent
-      as habits become established, and are available in person or via telehealth.
+      Depending on your plan, your program may include:
+    </p>
+    <ul>
+      <li>Nutrition counseling and meal planning built around your schedule, budget, and preferences</li>
+      <li>Body composition analysis &mdash; tracking fat and lean mass separately, not just total weight</li>
+      <li>Resting Metabolic Rate (RMR) testing to measure what your body burns at rest</li>
+      <li>Lab review, through CPL or other laboratory partners</li>
+      <li>Exercise programming supervised by our kinesiology and training staff</li>
+      <li>Behavioral and lifestyle counseling</li>
+      <li>Medication nutrition support, when medication is part of your plan</li>
+    </ul>
+    <p>
+      If you want the measurement side on its own before committing to a program, our
+      <a href="/metabolic-assessment-el-paso/">metabolic assessment</a> is available as a standalone visit.
+    </p>
+  </section>
+
+  <Image
+    class="feature-photo"
+    src={prescriptionPhoto}
+    alt="Provider reviewing a weight-loss treatment option with a client at KM Wellness Center in El Paso"
+    widths={[420, 640, 860]}
+    sizes="(min-width: 900px) 860px, 100vw"
+    format="webp"
+    quality={75}
+    loading="lazy"
+    decoding="async"
+  />
+
+  <section>
+    <h2>Conditions We Help Manage</h2>
+    <p>
+      Alongside weight management, Daniel provides medical nutrition therapy and nutrition counseling for a
+      range of conditions, including:
+    </p>
+    <ul>
+      <li>Obesity and overweight</li>
+      <li>Type 1, Type 2, and gestational diabetes; prediabetes</li>
+      <li>Hypertension, hyperlipidemia, and high cholesterol</li>
+      <li>Metabolic syndrome</li>
+      <li>Fatty liver disease (NAFLD/NASH)</li>
+      <li>Chronic kidney disease</li>
+      <li>Heart disease</li>
+    </ul>
+    <p>
+      For a closer look at how we support specific conditions, see our
+      <a href="/services/diabetes-nutrition-el-paso/">diabetes nutrition</a>,
+      <a href="/services/kidney-disease-nutrition-el-paso/">kidney disease nutrition</a>,
+      <a href="/services/fatty-liver-nutrition-el-paso/">fatty liver nutrition</a>, and
+      <a href="/services/cholesterol-heart-health-nutrition-el-paso/">cholesterol &amp; heart health nutrition</a>
+      pages.
+    </p>
+  </section>
+
+  <section>
+    <h2>What Ongoing Care Looks Like</h2>
+    <p>
+      Follow-up is individualized based on your medical condition and goals. Most patients are seen every
+      2&ndash;4 weeks initially, with visits becoming less frequent as healthy habits become established.
+      Appointments are available in person or via telehealth. Depending on your plan, a follow-up visit may
+      include:
+    </p>
+    <ul>
+      <li>Progress review and SMART goal adjustments</li>
+      <li>Nutrition counseling and meal planning refinement</li>
+      <li>Lab review (through CPL or other laboratory partners)</li>
+      <li>Body composition review and Resting Metabolic Rate (RMR) retesting</li>
+      <li>Exercise programming</li>
+      <li>Behavioral and lifestyle counseling</li>
+      <li>Medication nutrition support, when applicable</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cost and Insurance</h2>
+    <p>
+      Many insurance plans cover nutrition counseling with a Registered Dietitian, frequently with little or
+      no out-of-pocket cost, particularly when there is a qualifying diagnosis. Coverage varies by plan &mdash;
+      see our <a href="/insurances-we-accept/">insurances we accept</a> page for the plans we work with.
+    </p>
+    <p>
+      If you're paying out of pocket, self-pay nutrition counseling is <strong>$150 for an initial
+      assessment</strong> and <strong>$130 for follow-up visits</strong>. If medication becomes part of your
+      plan, medication costs are separate and are discussed during your medical consultation with Kingsway
+      Medical Center.
     </p>
   </section>
 
@@ -62,7 +231,26 @@ const seo = {
       timeline &mdash; your plan is built around your own progress, with objective measurements (not just
       the scale) used to track it.
     </p>
-    <p><a href="/contact-us/">Make an appointment</a></p>
+  </section>
+
+  <section>
+    <h2>Getting Started</h2>
+    <p>
+      Your first visit is an assessment, not a sales pitch. We review your history, your goals, what you've
+      already tried, and where the measurements actually put you &mdash; then build the plan from there. You
+      can <a href="/contact-us/">make an appointment</a> online, or call us directly at
+      <a href={`tel:${business.phoneRaw}`}>{business.phone}</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Frequently Asked Questions</h2>
+    {faqs.map((f) => (
+      <details>
+        <summary>{f.question}</summary>
+        <p>{f.answer}</p>
+      </details>
+    ))}
   </section>
 
   <RelatedServices current="/services/weight-management/" />

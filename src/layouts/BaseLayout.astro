@@ -24,8 +24,11 @@ const usesCustomPageDesign =
   pagePath === '/careers/';
 
 // Only load GTM on the production host so preview/localhost traffic never
-// pollutes analytics. Indexable production pages only.
-const gtmActive = analytics.gtmId && Astro.site?.hostname === PROD_HOSTNAME && !noindex;
+// pollutes analytics. Deliberately NOT gated on `noindex`: noindex is a
+// crawler directive, and the pages we hide from search (booking, thank-you,
+// application-received) are exactly the conversion steps we most need to
+// measure.
+const gtmActive = analytics.gtmId && Astro.site?.hostname === PROD_HOSTNAME;
 ---
 <!doctype html>
 <html lang="en">
